@@ -1,23 +1,149 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kotak Penampung Hasil Render</title>
-<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem}
-input{width:100%;padding:.6rem;margin:.4rem 0}button{padding:.6rem 1.2rem}
-.item{border:1px solid #ddd;border-radius:8px;padding:.8rem;margin:.6rem 0}</style></head>
-<body><h1>Kotak Penampung Hasil Render</h1>
-<p>Masukkan secret kotak penampung, lalu lihat kiriman akun generator.</p>
-<input id="s" type="password" placeholder="secret">
-<button onclick="muat()">Muat kiriman</button>
-<div id="out"></div>
-<script>
-async function muat(){
-  const s=document.getElementById('s').value.trim();
-  const r=await fetch('https://inbox.didinska21.my.id/daftar/'+encodeURIComponent(s));
-  const d=await r.json();
-  document.getElementById('out').innerHTML=(d.items||[]).slice().reverse().map(i=>
-    `<div class="item"><b>${i.akun}</b> — ${i.episode||''}<br>
-     <a href="${i.link}">${i.link}</a><br><small>${new Date(i.ts).toLocaleString('id-ID')} · ${i.catatan||''}</small></div>`
-  ).join('')||'<p>Belum ada kiriman.</p>';
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kotak Penampung — Hasil Render</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f5; --surface:#ffffff; --ink:#1f1e1b; --muted:#6f6a61;
+  --line:#e8e2d9; --clay:#c15f3c; --clay-dark:#a34e30; --clay-soft:#f7e8e1;
+  --ok:#2e7d4f; --ok-soft:#e4f2e9; --radius:16px;
+  --shadow:0 1px 2px rgba(31,30,27,.05),0 8px 24px rgba(31,30,27,.06);
 }
-</script></body></html>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 64px}
+header{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.logo{width:52px;height:52px;flex:none;border-radius:14px;background:var(--clay);
+  display:grid;place-items:center;box-shadow:var(--shadow)}
+h1{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:0}
+.sub{color:var(--muted);margin:4px 0 0;font-size:14.5px;line-height:1.55}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:20px;margin-top:20px}
+label{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.row{display:flex;gap:10px;margin-top:10px}
+input{flex:1;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;
+  font-family:"JetBrains Mono",monospace;font-size:14px;background:#fffdfa;color:var(--ink)}
+input:focus{outline:2px solid var(--clay);outline-offset:1px;border-color:transparent}
+button{border:0;border-radius:12px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;
+  background:var(--clay);color:#fff;transition:background .15s}
+button:hover{background:var(--clay-dark)}
+button.ghost{background:transparent;color:var(--clay);border:1px solid var(--line)}
+button.ghost:hover{background:var(--clay-soft)}
+.status{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13.5px;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:#c9c2b6;flex:none}
+.dot.on{background:var(--ok);box-shadow:0 0 0 4px var(--ok-soft)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;box-shadow:var(--shadow)}
+.stat b{font-size:24px;font-weight:800;letter-spacing:-.02em;display:block}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:600}
+h2{font-size:16px;font-weight:800;margin:28px 0 4px;letter-spacing:-.01em}
+.item{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px;margin-top:12px;box-shadow:var(--shadow)}
+.ava{width:44px;height:44px;flex:none;border-radius:12px;background:var(--clay-soft);
+  color:var(--clay-dark);display:grid;place-items:center;font-weight:800;font-size:17px}
+.item .body{flex:1;min-width:0}
+.item .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.item .akun{font-weight:800}
+.item .waktu{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.item .ep{color:var(--ink);font-size:14.5px;margin-top:2px;word-break:break-word}
+.item .cat{color:var(--muted);font-size:13.5px;margin-top:3px;word-break:break-word}
+.item a{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:700;color:var(--clay);
+  text-decoration:none;background:var(--clay-soft);padding:7px 12px;border-radius:9px}
+.item a:hover{background:#f1d9cd}
+.empty{text-align:center;color:var(--muted);padding:36px 20px;font-size:14.5px;line-height:1.6}
+footer{margin-top:36px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7}
+code{font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--clay-soft);
+  padding:2px 6px;border-radius:6px;color:var(--clay-dark)}
+@media(max-width:560px){.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .stat{padding:12px}.stat b{font-size:19px}h1{font-size:22px}.row{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/><path d="M3 8l2.5-4h13L21 8"/><path d="M3 8h18"/><path d="M12 12v5"/><path d="M9.5 14.5L12 12l2.5 2.5"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Kotak Penampung</h1>
+      <p class="sub">Hasil render akun generator, terkumpul di satu tempat untuk akun utama.</p>
+    </div>
+  </header>
+
+  <div class="card">
+    <label for="secret">Kunci kotak penampung</label>
+    <div class="row">
+      <input id="secret" type="password" placeholder="Tempel kunci rahasia di sini" autocomplete="off">
+      <button onclick="muat(true)">Muat kiriman</button>
+    </div>
+    <div class="status"><span class="dot" id="dot"></span><span id="status">Belum terhubung. Kunci hanya dipakai di browser ini, tidak disimpan ke server mana pun.</span></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="st-total">–</b><span>Total kiriman</span></div>
+    <div class="stat"><b id="st-akun">–</b><span>Akun pengirim</span></div>
+    <div class="stat"><b id="st-terakhir">–</b><span>Kiriman terakhir</span></div>
+  </div>
+
+  <h2>Kiriman masuk</h2>
+  <div id="out"><div class="card empty">Masukkan kunci di atas untuk melihat kiriman dari Dash, Marley, Choco, dan akun generator lainnya.</div></div>
+
+  <footer>
+    Penampung berjalan di <code>inbox.didinska21.my.id</code> · kode terbuka di
+    <a href="https://github.com/didinska21/kotak-penampung" style="color:var(--clay);font-weight:700;text-decoration:none">github.com/didinska21/kotak-penampung</a>
+  </footer>
+</div>
+
+<script>
+let timer=null;
+const $=id=>document.getElementById(id);
+function waktuRel(ts){
+  const d=Date.now()-ts, m=Math.floor(d/60000);
+  if(m<1)return'baru saja'; if(m<60)return m+' menit lalu';
+  const j=Math.floor(m/60); if(j<24)return j+' jam lalu';
+  return new Date(ts).toLocaleDateString('id-ID',{day:'numeric',month:'short'})+
+    ' '+new Date(ts).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function muat(manual){
+  const s=$('secret').value.trim();
+  if(!s){$('status').textContent='Kuncinya masih kosong.';return}
+  try{
+    const r=await fetch('https://inbox.didinska21.my.id/daftar/'+encodeURIComponent(s));
+    if(r.status===404){$('dot').className='dot';$('status').textContent='Kunci tidak cocok, kotak penampung menolak.';return}
+    const d=await r.json();
+    const items=(d.items||[]).slice().reverse();
+    $('dot').className='dot on';
+    $('status').textContent='Terhubung · diperbarui '+new Date().toLocaleTimeString('id-ID')+' · otomatis tiap 30 detik';
+    $('st-total').textContent=items.length;
+    $('st-akun').textContent=new Set(items.map(i=>i.akun)).size;
+    $('st-terakhir').textContent=items.length?waktuRel(items[0].ts):'–';
+    $('out').innerHTML=items.length?items.map(i=>`
+      <div class="item">
+        <div class="ava">${esc((i.akun||'?').trim().charAt(0).toUpperCase())}</div>
+        <div class="body">
+          <div class="top"><span class="akun">${esc(i.akun)}</span><span class="waktu">${waktuRel(i.ts)}</span></div>
+          ${i.episode?`<div class="ep">${esc(i.episode)}</div>`:''}
+          ${i.catatan?`<div class="cat">${esc(i.catatan)}</div>`:''}
+          <a href="${esc(i.link)}" target="_blank" rel="noopener">Buka hasil render</a>
+        </div>
+      </div>`).join('')
+      :'<div class="card empty">Kotak masih kosong. Kiriman pertama dari akun generator akan tampil di sini.</div>';
+    if(manual&&!timer)timer=setInterval(()=>muat(false),30000);
+  }catch(e){
+    $('dot').className='dot';
+    $('status').textContent='Gagal menghubungi kotak penampung. Coba lagi sebentar.';
+  }
+}
+$('secret').addEventListener('keydown',e=>{if(e.key==='Enter')muat(true)});
+</script>
+</body>
+</html>
