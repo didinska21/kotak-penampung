@@ -6,6 +6,7 @@ export default {
     const url = new URL(req.url);
     const parts = url.pathname.split('/').filter(Boolean);
     const [aksi, secret] = parts;
+    if (req.method === 'OPTIONS') return json({ok:true});
     if (!secret || secret !== env.INBOX_SECRET) {
       return new Response('tidak ditemukan', { status: 404 });
     }
@@ -40,5 +41,10 @@ export default {
   }
 };
 function json(obj, status=200){
-  return new Response(JSON.stringify(obj), {status, headers:{'Content-Type':'application/json'}});
+  return new Response(JSON.stringify(obj), {status, headers:{
+    'Content-Type':'application/json',
+    'Access-Control-Allow-Origin':'https://didinska21.github.io',
+    'Access-Control-Allow-Methods':'GET,POST,OPTIONS',
+    'Access-Control-Allow-Headers':'Content-Type'
+  }});
 }
