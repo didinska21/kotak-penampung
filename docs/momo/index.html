@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Momo the Grumpy Cow — Guide Produksi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf9f5;--surface:#fff;--ink:#1f1e1b;--muted:#6f6a61;--line:#e8e2d9;--clay:#c15f3c;--clay-dark:#a34e30;--clay-soft:#f7e8e1;--ok:#2e7d4f;--radius:16px;--shadow:0 1px 2px rgba(31,30,27,.05),0 8px 24px rgba(31,30,27,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:36px 20px 64px}
+.hero{display:grid;grid-template-columns:180px 1fr;gap:22px;align-items:center}
+.hero img{width:180px;height:180px;object-fit:cover;border-radius:20px;box-shadow:var(--shadow)}
+h1{font-size:32px;font-weight:800;letter-spacing:-.02em;margin:0}
+.sub{color:var(--muted);line-height:1.65;margin:10px 0 0}
+.badge{display:inline-block;background:var(--clay-soft);color:var(--clay-dark);font-weight:700;font-size:12.5px;padding:5px 10px;border-radius:999px;margin-bottom:10px}
+h2{font-size:19px;font-weight:800;margin:34px 0 6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;margin-top:12px}
+details.card summary{font-weight:800;cursor:pointer;font-size:15.5px}
+pre{white-space:pre-wrap;word-break:break-word;font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.65;background:#fffdfa;border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0 0}
+ol{line-height:1.8;margin:6px 0;padding-left:22px}
+.btn{display:inline-block;background:var(--clay);color:#fff!important;font-weight:700;text-decoration:none;padding:11px 16px;border-radius:12px;margin:6px 8px 0 0}
+.btn:hover{background:var(--clay-dark)}.btn.ghost{background:var(--clay-soft);color:var(--clay-dark)!important}
+.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.ref{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--muted);font-size:11.5px;box-shadow:var(--shadow)}
+.ref img{width:100%;height:130px;object-fit:cover;display:block}.ref span{display:block;padding:8px 10px;word-break:break-all}
+.item{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:12px;box-shadow:var(--shadow)}
+.item img{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none}
+.item a{color:var(--clay);font-weight:700;text-decoration:none}
+.muted{color:var(--muted);line-height:1.65}footer{margin-top:40px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.hero img{width:100%;height:220px}h1{font-size:26px}}
+</style></head><body><div class="wrap">
+<div class="hero">
+<img src="aset/poster-momo-the-grumpy-cow.webp" alt="Poster Momo the Grumpy Cow">
+<div><span class="badge">GUIDE PRODUKSI RESMI</span>
+<h1>Momo the Grumpy Cow</h1>
+<p class="sub">Serial animasi pendek 3D slapstick bisu. Momo, sapi chibi yang selalu ngambek, hanya ingin hidup tenang — tetapi hal kecil apa pun selalu berubah menjadi kekacauan, dan yang paling apes selalu Momo. Vertikal 9:16, 30–60 detik, tanpa dialog, untuk YouTube Shorts dan semua sosmed.</p>
+<a class="btn" href="paket-momo.zip">Unduh paket lengkap (.zip)</a>
+<a class="btn ghost" href="#serah">Cara menyerahkan hasil</a></div></div>
+
+<h2>Untuk akun generator</h2>
+<div class="card"><ol>
+<li>Baca seluruh guide di halaman ini sebelum render.</li>
+<li>Unduh aset paten dan referensi karakter di bawah. Intro dan outro <b>wajib file paten</b>, jangan dibuat ulang.</li>
+<li>Render episode yang ditugaskan Bos: intro paten + cerita + outro paten.</li>
+<li>Selesai, serahkan hasil mengikuti bagian <b>Cara menyerahkan hasil</b>.</li>
+</ol></div>
+
+<h2>Episode ter-QC</h2>
+<p class="muted">Episode yang sudah diperiksa dan lolos QC. Urutan serial berjalan dari sini.</p>
+<div id="galeri"><div class="card muted">Memuat episode…</div></div>
+
+<h2>Aset paten</h2>
+<div class="card">
+<a class="btn" href="aset/intro.mp4">Intro paten</a>
+<a class="btn" href="aset/outro.mp4">Outro paten</a>
+<a class="btn ghost" href="aset/poster-momo-the-grumpy-cow.webp">Poster</a>
+<a class="btn ghost" href="aset/logo-transparent.png">Logo transparan</a>
+<p class="muted">Intro dan outro dipakai ulang di semua episode, tidak pernah digenerate ulang.</p></div>
+
+<h2>Referensi karakter</h2>
+<p class="muted">Lampirkan acuan utama dan kolase pose karakter yang tampil pada setiap klip.</p>
+<div class="refs"><a class="ref" href="referensi/beti-acuan.webp"><img src="referensi/beti-acuan.webp" alt="beti-acuan.webp" loading="lazy"><span>beti-acuan.webp</span></a><a class="ref" href="referensi/beti-kolase-16-pose-1.webp"><img src="referensi/beti-kolase-16-pose-1.webp" alt="beti-kolase-16-pose-1.webp" loading="lazy"><span>beti-kolase-16-pose-1.webp</span></a><a class="ref" href="referensi/beti-kolase-16-pose-2.webp"><img src="referensi/beti-kolase-16-pose-2.webp" alt="beti-kolase-16-pose-2.webp" loading="lazy"><span>beti-kolase-16-pose-2.webp</span></a><a class="ref" href="referensi/momo-acuan-1.jpg"><img src="referensi/momo-acuan-1.jpg" alt="momo-acuan-1.jpg" loading="lazy"><span>momo-acuan-1.jpg</span></a><a class="ref" href="referensi/momo-acuan-2.jpg"><img src="referensi/momo-acuan-2.jpg" alt="momo-acuan-2.jpg" loading="lazy"><span>momo-acuan-2.jpg</span></a><a class="ref" href="referensi/momo-acuan-3.jpg"><img src="referensi/momo-acuan-3.jpg" alt="momo-acuan-3.jpg" loading="lazy"><span>momo-acuan-3.jpg</span></a><a class="ref" href="referensi/momo-character-sheet.webp"><img src="referensi/momo-character-sheet.webp" alt="momo-character-sheet.webp" loading="lazy"><span>momo-character-sheet.webp</span></a><a class="ref" href="referensi/momo-kolase-16-pose-1.webp"><img src="referensi/momo-kolase-16-pose-1.webp" alt="momo-kolase-16-pose-1.webp" loading="lazy"><span>momo-kolase-16-pose-1.webp</span></a><a class="ref" href="referensi/momo-kolase-16-pose-2.webp"><img src="referensi/momo-kolase-16-pose-2.webp" alt="momo-kolase-16-pose-2.webp" loading="lazy"><span>momo-kolase-16-pose-2.webp</span></a><a class="ref" href="referensi/momo-wajah-khas-ngambek.jpg"><img src="referensi/momo-wajah-khas-ngambek.jpg" alt="momo-wajah-khas-ngambek.jpg" loading="lazy"><span>momo-wajah-khas-ngambek.jpg</span></a><a class="ref" href="referensi/pilon-acuan.webp"><img src="referensi/pilon-acuan.webp" alt="pilon-acuan.webp" loading="lazy"><span>pilon-acuan.webp</span></a><a class="ref" href="referensi/pilon-kolase-16-pose-1.webp"><img src="referensi/pilon-kolase-16-pose-1.webp" alt="pilon-kolase-16-pose-1.webp" loading="lazy"><span>pilon-kolase-16-pose-1.webp</span></a><a class="ref" href="referensi/pilon-kolase-16-pose-2.webp"><img src="referensi/pilon-kolase-16-pose-2.webp" alt="pilon-kolase-16-pose-2.webp" loading="lazy"><span>pilon-kolase-16-pose-2.webp</span></a></div>
+
+<h2>Guide lengkap</h2>
+<details class="card"><summary>01 · Bible Serial</summary><pre># 01 — Bible Serial: Momo the Grumpy Cow
+
+## Logline
+
+Momo, sapi chibi yang selalu ngambek, hanya ingin hidup tenang — tetapi hal kecil apa pun selalu berubah menjadi kekacauan, dan yang paling apes selalu Momo.
+
+## Format
+
+- Animasi 3D, render lembut berkualitas film, warna cerah bersih.
+- Vertikal 9:16 (720×1280 minimum, 1080×1920 bila bisa).
+- Durasi total 30–60 detik per episode, target ±45 detik.
+- Struktur: intro paten ±3–4 detik + cerita ±25–50 detik + outro paten ±4–5 detik.
+- Tanpa dialog dan tanpa narasi. Musik kartun + efek suara saja.
+- Satu lokasi utama sederhana per episode, latar tidak ramai.
+
+## Referensi nada
+
+- **Larva**: komedi bisu, ekspresi berlebihan, sebab-akibat fisik, duo yang kontras.
+- **Bernard Bear**: satu keinginan sederhana, usaha yang makin kacau, tokoh utama yang selalu apes, akhir yang ironis.
+
+Jangan meniru karakter, adegan, atau musik dari kedua serial itu; yang diambil hanya rumus komedinya.
+
+## Dunia
+
+- Padang rumput hijau cerah, langit biru muda, pagar kayu peternakan, satu batu besar khas tempat Momo duduk.
+- Lokasi lain boleh sesekali (kandang, kebun, tepi kolam, dapur peternakan) asal gaya visualnya sama.
+- Properti besar, sederhana, mudah dibaca di layar kecil.
+- Tidak ada manusia. Hewan lain hanya karakter pendukung yang sudah dikunci desainnya.
+
+## Humor
+
+- Momo tidak pernah jahat; ia hanya kesal, malas, dan sial.
+- Kekacauan membesar bertahap: masalah kecil → usaha pertama gagal → usaha lebih besar → bencana lucu → punchline.
+- Reaksi wajah Momo adalah punchline utama; beri jeda sepersekian detik agar penonton sempat membaca ekspresinya.
+- Akhir ironis: Momo kembali ke titik awal, atau justru mendapat yang ia mau dengan cara paling menyebalkan.
+
+## Yang dilarang
+
+- Dialog, subtitle cerita, teks acak, watermark, logo lain selain logo judul di intro/outro.
+- Kekerasan nyata, luka, darah, hewan tersakiti sungguhan. Slapstick harus terasa kartun dan aman.
+- Mengubah desain Momo, mengganti warna bercak, menambah aksesori permanen.
+- Meniru wajah/karakter dari serial lain.
+</pre></details>
+<details class="card"><summary>02 · Kunci Karakter Momo</summary><pre># 02 — Karakter Paten: Momo
+
+Lampirkan `referensi/momo-acuan-1.jpg`, `momo-acuan-2.jpg`, `momo-acuan-3.jpg`, acuan wajah khas `referensi/momo-wajah-khas-ngambek.jpg`, serta kedua kolase paten `referensi/momo-kolase-16-pose-1.webp` dan `referensi/momo-kolase-16-pose-2.webp` (total 32 pose) pada setiap generate gambar/klip. Kolase pertama berisi pose dasar dan ekspresi, kolase kedua berisi pose aksi slapstick dengan properti. Poster di `aset-paten/` adalah acuan logo dan pose khas.
+
+## Kunci desain (tidak boleh berubah)
+
+- Sapi chibi 3D, badan bulat pendek dan gemuk, kepala besar sebanding badan.
+- Bulu putih dengan bercak hitam besar: bagian atas kepala hitam dengan segitiga putih di dahi, bercak hitam besar di punggung/sisi badan, ujung ekor hitam.
+- Moncong sangat besar berwarna pink lembut, dua lubang hidung kecil, pipi merona pink.
+- Telinga hitam di sisi kepala, bagian dalam telinga pink.
+- Kaki sangat pendek, kuku cokelat gelap.
+- **Alis hitam sangat tebal dan miring marah** — ini ciri terpenting.
+- Mata besar dengan kelopak setengah tertutup, tatapan sinis.
+- Mulut kecil manyun, hampir tidak pernah tersenyum lebar.
+- Tidak memakai baju, topi, atau aksesori permanen. Properti episode boleh dipegang, bukan menempel sebagai desain baru.
+
+## Sifat
+
+- Pemalas, mudah kesal, ingin tenang, sedikit serakah soal makanan dan tidur.
+- Sok berani di awal, panik di tengah, pasrah ngambek di akhir.
+- Tidak jahat dan tidak menyakiti siapa pun; ia yang paling sering kena sial.
+
+## Ekspresi baku
+
+1. **Ngambek (default)**: alis miring, mata sinis, mulut manyun.
+2. **Kesal memuncak**: alis makin rapat, badan bergetar, kaki menghentak.
+3. **Kaget**: mata membulat, alis naik sesaat, mulut kecil terbuka.
+4. **Panik**: mata melirik cepat, kaki bergerak di tempat, keringat kartun.
+5. **Senang terpaksa**: senyum sangat tipis, alis tetap miring.
+6. **Lelah/pasrah**: kelopak turun, bahu turun, helaan napas.
+7. **Menangis kartun**: mata berkaca-kaca, bibir bergetar, tanpa tangis berlebihan.
+
+## Gerak khas
+
+- Jalan bergoyang karena badan bulat, langkah pendek dan menghentak saat kesal.
+- Memegang kepala dengan kedua kaki depan saat frustrasi (pose poster).
+- Melirik langsung ke kamera saat apes, seolah menyalahkan penonton.
+- Menghela napas panjang sebelum menyerah.
+
+## Prompt inti karakter (tempel di setiap klip)
+
+```text
+Momo, the same chubby chibi 3D cow character as the reference images: round short black-and-white body, large black patch on top of the head with a white triangle on the forehead, large black body patches, huge soft-pink muzzle, pink blushing cheeks, black ears with pink inner ears, very short legs with dark-brown hooves, very thick slanted angry black eyebrows, half-closed cynical eyes, small pouting mouth, soft cinematic 3D animation render, bright green meadow, clean blue sky. Keep the exact same character design, proportions, markings and face in every shot.
+```
+
+## Negative prompt
+
+```text
+different cow, realistic cow, long legs, slim body, brown cow, no eyebrows, thin eyebrows, happy smiling face, human, clothes, hat, text, subtitles, watermark, logo, distorted face, extra legs, extra ears, blurry, low quality
+```
+
+## Wajah khas Momo (ciri utama)
+
+Acuan: `referensi/momo-wajah-khas-ngambek.jpg`. Ini ekspresi tanda tangan Momo dan harus muncul di setiap episode, terutama sebagai reaksi punchline: kepala sedikit menoleh, mata melirik sinis ke samping (side-eye), alis hitam tebal miring rapat, pipi merona, moncong pink besar, bibir manyun tipis. Rasanya seperti karakter perempuan manusia yang sedang ngambek: kesal, gengsi, dan tidak mau mengaku. Jangan ganti dengan marah berteriak; kekuatan Momo ada pada lirikan sinis dan manyunnya.
+</pre></details>
+<details class="card"><summary>03 · Struktur Episode</summary><pre># 03 — Struktur Episode 30–60 Detik
+
+Target total ±45 detik. Intro dan outro selalu file paten, tidak dibuat ulang.
+
+| Bagian | Durasi | Isi |
+|---|---:|---|
+| Intro paten | 3–4 dtk | `aset-paten/intro.mp4` |
+| Pembuka cerita | 3–5 dtk | Momo dan keinginannya terlihat jelas tanpa kata |
+| Masalah | 4–6 dtk | Hal kecil mengganggu keinginan itu |
+| Usaha 1 | 5–8 dtk | Cara paling sederhana, gagal lucu |
+| Usaha 2 | 6–10 dtk | Cara lebih besar/berlebihan, kekacauan membesar |
+| Klimaks | 5–8 dtk | Bencana kartun, Momo paling apes |
+| Punchline | 3–5 dtk | Reaksi wajah Momo, jeda, ironi akhir |
+| Outro paten | 4–5 dtk | `aset-paten/outro.mp4` |
+
+## Rumus cerita
+
+1. **Keinginan sederhana**: tidur, makan, mandi, mengambil apel, menyeberang, bersembunyi dari hujan.
+2. **Pengganggu kecil**: lalat, anak ayam, angin, batu, genangan, tali, bayangan sendiri.
+3. **Eskalasi tiga tingkat**: tiap usaha Momo membuat keadaan lebih buruk dari sebelumnya.
+4. **Punchline visual**: bukan kata-kata; cukup ekspresi Momo dan keadaan akhir yang ironis.
+5. **Tutup bersih**: keadaan akhir jelas, lalu outro paten.
+
+## Aturan adegan
+
+- Satu klip = satu aksi yang jelas. Jangan memasukkan tiga kejadian dalam satu klip.
+- Kamera kebanyakan diam atau bergerak sangat pelan; komedi datang dari Momo.
+- Momo harus besar di frame dan wajahnya terbaca di layar ponsel.
+- Beri reaksi wajah setelah setiap kegagalan.
+- Properti yang sama harus konsisten bentuk dan warnanya sepanjang episode.
+
+## Contoh kerangka
+
+**&quot;Lalat Pengganggu&quot;** — Momo mau tidur siang di batu → lalat hinggap di moncong → Momo menepis, lalat pindah ke telinga → Momo memakai daun besar sebagai kipas, daun menampar wajahnya sendiri → Momo menutup kepala dengan ember, lalat masuk ke dalam ember → Momo pasrah, lalat tidur nyenyak di atas ember. Punchline: Momo melirik kamera.
+</pre></details>
+<details class="card"><summary>04 · Template Prompt Klip</summary><pre># 04 — Template Prompt Klip
+
+Pakai satu prompt untuk satu klip. Lampirkan ketiga gambar acuan Momo pada setiap klip. Ganti bagian dalam kurung siku.
+
+## Prompt klip (copy-paste)
+
+```text
+Vertical 9:16, 3D slapstick cartoon animation, soft cinematic render, bright clean colors, no dialogue.
+
+Character (must stay identical to the reference images): Momo, a chubby chibi cow with a round short black-and-white body, large black patch on top of the head with a white triangle on the forehead, large black body patches, huge soft-pink muzzle, pink blushing cheeks, black ears with pink inner ears, very short legs with dark-brown hooves, very thick slanted angry black eyebrows, half-closed cynical eyes, small pouting mouth.
+
+Setting: [lokasi, misalnya: sunny green meadow with a wooden farm fence and one large flat rock, clean light-blue sky].
+
+Action: [satu aksi jelas, misalnya: Momo tries to sleep on the rock; a tiny fly lands on his pink muzzle; he opens one cynical eye and glares at it].
+
+Expression and timing: [ekspresi awal → perubahan ekspresi → reaksi akhir; beri jeda reaksi di akhir klip].
+
+Camera: [diam / zoom sangat pelan / mengikuti dari samping], Momo large in frame, face clearly readable.
+
+Sound: cartoon music and sound effects only, no dialogue, no singing, no lyrics.
+
+Avoid: different character design, realistic cow, long legs, slim body, missing or thin eyebrows, happy wide smile, humans, clothes, text, subtitles, watermark, logo, extra legs, distorted face, blurry motion.
+```
+
+## Prompt gambar kunci (bila perlu storyboard/frame awal)
+
+```text
+Vertical 9:16 storyboard frame, soft 3D animation render. Momo, the exact same chubby chibi black-and-white cow from the reference images, thick slanted angry eyebrows, huge pink muzzle, pink cheeks, short legs, dark-brown hooves. [Adegan dan ekspresi]. Bright green meadow, wooden fence, light-blue sky, clean composition, character large in frame, no text, no watermark.
+```
+
+## Catatan produksi
+
+- Buat klip cerita saja; intro dan outro diambil dari `aset-paten/`.
+- Sambung dengan potongan bersih (hard cut) ala kartun; transisi hanya bila perlu.
+- Jaga volume musik di bawah efek suara reaksi.
+- Ekspor akhir: MP4 H.264/AAC, vertikal 9:16, 720×1280 minimum.
+</pre></details>
+<details class="card"><summary>05 · Karakter Pendukung</summary><pre># 05 — Karakter Pendukung: Pilon dan Beti
+
+**Momo adalah karakter utama.** Pilon dan Beti adalah karakter pendukung. Keduanya tidak boleh mencuri fokus dari Momo, tetapi kehadiran mereka adalah pemicu dan kontras komedinya. Episode boleh hanya Momo, Momo + Pilon, Momo + Beti, atau bertiga.
+
+Lampirkan gambar acuan utama dan kedua kolase paten karakter yang muncul pada setiap klip (32 pose per karakter: pose dasar/ekspresi + pose aksi slapstick), bersama acuan dan kolase Momo.
+
+## Pilon — sapi belang tiga warna
+
+Acuan utama: `referensi/pilon-acuan.webp`. Kolase paten 32 pose: `referensi/pilon-kolase-16-pose-1.webp` dan `referensi/pilon-kolase-16-pose-2.webp`.
+
+### Kunci desain Pilon (tidak boleh berubah)
+
+- Sapi chibi 3D, badan bulat pendek, sedikit lebih ramping dan lincah dari Momo.
+- **Belang tiga warna: putih krem, cokelat susu, dan hitam.**
+- Bercak cokelat menutupi satu mata dan telinga di sisi yang sama, bercak hitam besar di punggung, bercak cokelat besar di sisi badan belakang.
+- Jambul cokelat kecil di atas kepala, ujung ekor cokelat gelap.
+- Moncong pink lembut lebih kecil dari moncong Momo, pipi merona pink.
+- Mata besar ceria dengan bulu mata pendek, alis tipis melengkung ramah, senyum kecil santai.
+- Kaki pendek berkuku cokelat gelap. Tanpa baju atau aksesori permanen.
+
+### Sifat dan peran Pilon
+
+- Ceria, santai, penasaran, dan selalu beruntung.
+- Tanpa sengaja memicu kekacauan, lalu lolos tanpa kena sial.
+- Sering mendapat makanan, tempat, atau hasil yang diinginkan Momo tanpa usaha.
+- Suara hanya &quot;moo&quot; pendek yang ceria, tanpa dialog.
+
+### Prompt inti Pilon
+
+```text
+Pilon, the same supporting character as the reference image: a chubby chibi 3D calf with three-color patches of cream white, milk brown and black, one large brown patch covering one eye and ear, one large black patch on the back, one large brown patch on the rear side, small brown hair tuft, soft pink muzzle smaller than Momo&#x27;s, pink blushing cheeks, big cheerful eyes with short eyelashes, thin friendly curved eyebrows, small relaxed smile, short legs with dark-brown hooves, soft cinematic 3D animation render. Pilon is cheerful, calm and always lucky; Momo remains the main character and larger in frame.
+```
+
+## Beti — sapi tiga bercak besar
+
+Acuan utama: `referensi/beti-acuan.webp`. Kolase paten 32 pose: `referensi/beti-kolase-16-pose-1.webp` dan `referensi/beti-kolase-16-pose-2.webp`.
+
+### Kunci desain Beti (tidak boleh berubah)
+
+- Sapi chibi 3D, badan bulat pendek berwarna putih krem polos.
+- **Tepat tiga bercak hitam yang sangat besar di badan**: satu di punggung, satu di sisi badan, satu di sisi badan belakang. Tidak ada bercak lain di kepala maupun badan.
+- Kepala putih polos, moncong pink lembut, pipi merona sangat tipis.
+- Mata setengah mengantuk dengan kelopak berat, alis pendek datar, mulut garis kecil datar.
+- Telinga putih dengan bagian dalam pink, kaki pendek berkuku cokelat gelap, ujung ekor hitam.
+- Tanpa baju atau aksesori permanen.
+
+### Sifat dan peran Beti
+
+- Sangat santai, mengantuk, datar, dan tidak mudah terkejut.
+- Sering tidur atau duduk tepat di tempat yang dibutuhkan Momo dan tidak mau pindah.
+- Reaksi datarnya setelah bencana adalah punchline pendukung.
+- Bergerak lambat; satu-satunya yang lebih malas dari Momo.
+- Suara hanya &quot;moo&quot; rendah mengantuk, tanpa dialog.
+
+### Prompt inti Beti
+
+```text
+Beti, the same supporting character as the reference image: a chubby chibi 3D calf with a plain cream-white round body and exactly three very large black patches on her body, plain white head with no patches, soft pink muzzle, very light pink cheeks, heavy sleepy half-closed eyes, short flat eyebrows, small flat mouth, white ears with pink inner ears, short legs with dark-brown hooves, black tail tip, soft cinematic 3D animation render. Beti is extremely calm, sleepy and unbothered; Momo remains the main character and larger in frame.
+```
+
+## Dinamika trio
+
+- **Momo**: ngambek, malas, sok berani, selalu apes. Karakter utama.
+- **Pilon**: ceria, santai, penasaran, selalu beruntung.
+- **Beti**: mengantuk, datar, lambat, tidak bisa diganggu.
+- Momo tidak jahat kepada Pilon atau Beti; ia hanya kesal karena keadaan selalu berpihak pada mereka.
+- Jangan menambah karakter tetap lain tanpa gambar acuan resmi.
+
+## Negative prompt pendukung
+
+```text
+Momo&#x27;s angry eyebrows on Pilon or Beti, realistic cow, long legs, slim body, clothes, bow, hat, text, watermark, distorted face, extra legs, extra patches on Beti
+```
+</pre></details>
+<details class="card"><summary>06 · Audio</summary><pre># 06 — Audio
+
+## Prinsip
+
+- Tanpa dialog, tanpa narasi, tanpa lirik.
+- Musik kartun ringan yang mengikuti aksi: naik saat usaha, berhenti sesaat sebelum punchline, aksen kecil saat bencana.
+- Efek suara adalah separuh komedinya: langkah menghentak, boing, cipratan, gesekan, helaan napas, &quot;moo&quot; kesal pendek.
+
+## Jingle paten
+
+- Intro dan outro memakai jingle yang sama agar serial mudah dikenali.
+- Intro: 3–4 nada ceria, aksen boing saat logo jatuh, satu &quot;moo&quot; kesal.
+- Outro: versi lebih pelan dan lelah, helaan napas, &quot;moo&quot; pendek.
+- Jangan mengganti jingle tiap episode.
+
+## Prompt musik episode
+
+```text
+Light playful cartoon instrumental for a silent slapstick short, pizzicato strings, xylophone, soft woodwind, gentle percussion, cheerful but mischievous, stops briefly before the punchline, no vocals, no lyrics, no dialogue.
+```
+
+## Efek suara baku
+
+| Kejadian | Efek |
+|---|---|
+| Momo berjalan kesal | hentakan kaki pendek berirama |
+| Kaget | bunyi senar pendek / pop |
+| Jatuh/terpeleset | slide whistle turun + thud lembut |
+| Logo jatuh | boing + denting kecil |
+| Kesal memuncak | dengusan + getaran senar |
+| Punchline | musik berhenti, satu nada rendah, helaan napas |
+
+Jaga agar tidak ada suara yang menakutkan atau menyakitkan; semua harus terasa kartun.
+</pre></details>
+<details class="card"><summary>07 · Checklist QC</summary><pre># 07 — QC Sebelum Posting
+
+Periksa frame awal, tengah, dan akhir setiap klip, lalu tonton hasil akhir sekali penuh.
+
+## Karakter
+
+- [ ] Wajah Momo sama dengan acuan: alis tebal miring, moncong pink besar, pipi merona.
+- [ ] Bercak hitam dan segitiga putih di dahi tidak berubah.
+- [ ] Badan tetap bulat pendek, kaki tetap pendek, jumlah kaki/telinga benar.
+- [ ] Tidak ada baju/aksesori baru yang menempel permanen.
+- [ ] Karakter pendukung sama dengan acuannya.
+
+## Cerita dan gambar
+
+- [ ] Keinginan Momo terbaca tanpa kata dalam 5 detik pertama cerita.
+- [ ] Kekacauan membesar bertahap, bukan acak.
+- [ ] Punchline jelas dan ada jeda reaksi wajah.
+- [ ] Wajah Momo besar dan terbaca di layar ponsel.
+- [ ] Tidak ada teks acak, subtitle, watermark, atau logo lain.
+- [ ] Properti konsisten bentuk dan warnanya.
+
+## Teknis
+
+- [ ] Vertikal 9:16, durasi total 30–60 detik.
+- [ ] Intro dan outro adalah file paten dari `aset-paten/`, bukan dibuat ulang.
+- [ ] Logo terbaca persis &quot;MOMO&quot; dan &quot;the Grumpy Cow&quot;.
+- [ ] Tanpa dialog/lirik; musik tidak menutupi efek suara.
+- [ ] File MP4 dapat diputar penuh tanpa macet.
+
+Klip yang gagal di bagian karakter dibuat ulang. Jangan menambal wajah yang melenceng dengan zoom atau crop.
+</pre></details>
+<details class="card"><summary>08 · Bank Ide Episode</summary><pre># 08 — Bank Ide Episode
+
+Satu ide = satu keinginan + satu pengganggu. Kembangkan mengikuti `03-struktur-episode.md`.
+
+1. **Lalat Pengganggu** — Momo mau tidur siang; lalat kecil tidak mau pergi.
+2. **Apel Terakhir** — Apel jatuh dekat Momo, tetapi selalu menggelinding menjauh; Pilon memakannya dengan santai.
+3. **Payung Daun** — Hujan gerimis; daun besar yang dipakai Momo justru menampung air lalu menumpahkannya.
+4. **Genangan Kecil** — Momo menghindari genangan kecil dengan usaha berlebihan dan berakhir basah kuyup.
+5. **Bayangan Sendiri** — Momo merasa diikuti; ternyata bayangannya, dan ia kalah bergulat dengannya.
+6. **Kupu-kupu di Hidung** — Kupu-kupu hinggap di moncong; Momo menahan bersin makin lama makin kacau.
+7. **Tali Jemuran** — Momo tersangkut tali dan berputar seperti gasing pelan.
+8. **Batu Favorit** — Batu tempat duduk Momo sudah ditempati Beti yang tidur nyenyak.
+9. **Mandi Lumpur** — Momo berusaha tetap bersih; lumpur selalu menemukan jalannya.
+10. **Semangka Besar** — Momo mendorong semangka lebih besar dari badannya; semangka yang mengendalikan arah.
+11. **Angin Kencang** — Setiap langkah Momo diterbangkan mundur; Pilon berjalan biasa saja.
+12. **Cermin Kolam** — Momo kesal melihat &quot;sapi lain&quot; di kolam yang meniru ekspresinya.
+13. **Pintu Kandang** — Pintu selalu menutup tepat sebelum Momo masuk, membuka untuk Pilon.
+14. **Diet Rumput** — Momo menahan diri dari kue; kue itu terus muncul di mana pun ia berpaling.
+15. **Tidur di Ayunan** — Momo naik ayunan pohon; ayunan bergerak sendiri makin tinggi.
+
+## Cara memilih
+
+Pilih ide yang bisa diceritakan hanya dengan gambar. Bila ide butuh penjelasan kata-kata, ide itu belum cocok untuk format ini.
+</pre></details>
+<details class="card"><summary>Prompt Klip Episode 01 — Apel Terakhir</summary><pre># Episode 01 “Apel Terakhir” — Prompt Klip Siap Generate
+
+Status: produksi dimulai 2026-12-21 atas perintah dinska. Generate klip cerita pertama ditolak sistem karena limit video 7 hari akun ini tercapai, jadi episode belum ter-render. File ini berisi prompt final 6 klip cerita agar bisa langsung digenerate di akun Muse kedua memakai paket FINAL, atau di akun ini setelah limit pulih.
+
+Format: vertikal 9:16, tiap klip cerita 6 detik, total cerita ±36 detik + intro paten 4,3 detik + outro paten 5,0 detik = ±45 detik. Tanpa dialog/teks/watermark.
+
+Acuan wajib tiap klip Momo: `momo-wajah-khas-ngambek.jpg`, `momo-kolase-16-pose-1.webp`, `momo-kolase-16-pose-2.webp`. Klip 5–6 tambahkan `pilon-acuan.webp`, `pilon-kolase-16-pose-1.webp`, `pilon-kolase-16-pose-2.webp`.
+
+Kunci bersama semua klip: Momo sapi chibi hitam-putih, segitiga putih di dahi, moncong pink sangat besar, pipi merona, alis hitam sangat tebal miring, mata sinis, mulut manyun, kaki pendek kuku cokelat gelap. Lokasi tunggal: padang rumput hijau cerah, satu pohon apel besar di kiri, pagar kayu jauh, langit biru muda, batu besar abu-abu di kanan. Satu apel merah mengkilap yang sama. Musik pizzicato/xylophone ringan + efek suara, tanpa vokal/dialog.
+
+## Klip 1 — Apel jatuh (6 dtk)
+Momo tidur manyun di rumput bawah pohon apel. Satu apel merah jatuh pluk tepat di depan moncong pinknya. Satu mata sinis terbuka, lalu kedua mata berbinar rakus, alis tetap tebal miring. Kamera diam setinggi mata Momo, Momo besar di tengah. Suara: burung jauh, pluk apel, perut keroncongan kecil.
+
+## Klip 2 — Kejar-kejaran (6 dtk)
+Momo menjulurkan kaki meraih apel; apel menggelinding pelan ke kanan menjauh. Momo merangkak kesal mengejar dengan badan bergoyang, apel selalu selangkah di depan, berhenti tiap Momo berhenti. Kamera mengikuti pelan dari samping. Suara: gesekan rumput, langkah menghentak, musik pizzicato mengikuti.
+
+## Klip 3 — Terkam gagal (6 dtk)
+Momo mengendap dari sisi lain dengan wajah khas ngambek melirik samping, lalu melompat menerkam apel. Ia mendarat muka dulu di rumput, apel terpental santai ke arah lain. Momo mengangkat kepala, rumput di dahi, lirikan sinis ke samping ke kamera. Suara: boing, thud lembut, moo kesal pendek.
+
+## Klip 4 — Batu penghalang dan pusing (6 dtk)
+Momo mendorong batu kecil jadi penghalang jalur apel. Apel menggelinding, memantul melewati batu, Momo berputar mengejar mengelilingi batu sampai pusing, bintang kartun berputar di kepala, duduk sempoyongan manyun. Suara: gesekan batu, boing pantulan, bunyi pusing berputar.
+
+## Klip 5 — Pilon beruntung (6 dtk)
+Apel berhenti tepat di depan Pilon yang baru masuk ceria dari kanan. Pilon: belang tiga warna putih krem/cokelat susu/hitam, bercak cokelat di satu mata/telinga, jambul cokelat kecil, mata besar ceria, senyum santai. Pilon menatap apel, menatap Momo yang kelelahan di latar, lalu kres menggigit apel dengan senyum santai, moo ceria pendek. Momo tetap lebih besar/penting di frame bila memungkinkan.
+
+## Klip 6 — Punchline apel kedua (6 dtk)
+Close-up wajah khas Momo: kepala menoleh, side-eye sinis, alis tebal miring rapat, pipi menggembung, bibir manyun tipis, moo kesal pendek; musik berhenti sesaat. Pluk, apel kedua jatuh ke kepalanya lalu menggelinding ke pangkuannya. Momo kaget, lalu memeluk apel dengan senyum sangat terpaksa sambil tetap melirik sinis ke samping. Tahan pose akhir untuk sambung outro paten.
+
+## Perakitan
+Hard cut: `intro-paten.mp4` + klip 1–6 + `outro-paten.mp4`, semua 720×1280. Samakan volume, ekspor H.264/AAC sebagai `episode-01-apel-terakhir.mp4`. QC: wajah/bercak Momo dan Pilon konsisten dengan kolase, wajah khas muncul di klip 3 dan 6, apel selalu merah, tanpa teks/watermark/karakter lain.
+</pre></details>
+
+
+<h2 id="serah">Cara menyerahkan hasil</h2>
+<div class="card"><ol>
+<li>Upload video final ke <b>gofile.io</b> tanpa akun, sampai dapat link download. API: <code>POST https://store1.gofile.io/uploadfile</code> form field <code>file</code>, ambil <code>downloadPage</code> dari respons JSON.</li>
+<li>Kirim link itu ke kotak penampung:</li>
+</ol>
+<pre>curl -X POST "https://inbox.didinska21.my.id/kirim-publik" -H "Content-Type: application/json" -d '{"akun":"[NAMA AKUN KAMU]","episode":"Momo EP[XX] [Judul]","link":"[link gofile]","catatan":"[durasi, resolusi]"}'</pre>
+<p class="muted">Respons <code>{"ok":true}</code> berarti terkirim. Potato (akun utama) akan QC memakai checklist di guide ini. Episode yang lolos tampil di galeri halaman ini; yang gagal dibuat ulang bagian yang melenceng.</p></div>
+
+<footer>Momo, Pilon, Beti, dan serial Momo the Grumpy Cow adalah milik Bos (didinska21).<br>Guide ini publik untuk keperluan produksi dan publikasi serial ke YouTube dan semua sosmed.</footer>
+</div>
+<script>
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+fetch('https://inbox.didinska21.my.id/galeri').then(r=>r.json()).then(d=>{
+ const items=d.items||[];
+ document.getElementById('galeri').innerHTML=items.length?items.map(i=>`
+  <div class="item"><img src="aset/poster-momo-the-grumpy-cow.webp" alt="">
+  <div><b>${esc(i.episode||'Episode')}</b><div class="muted">Render oleh ${esc(i.akun)} · QC lolos${i.qc_catatan?' · '+esc(i.qc_catatan):''}</div>
+  <a href="${esc(i.link)}" target="_blank" rel="noopener">Tonton episode</a></div></div>`).join('')
+ :'<div class="card muted">Belum ada episode yang lolos QC. Episode 01 “Apel Terakhir” sedang diproduksi.</div>';
+}).catch(()=>{document.getElementById('galeri').innerHTML='<div class="card muted">Galeri belum bisa dimuat.</div>'});
+</script></body></html>

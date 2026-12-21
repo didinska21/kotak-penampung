@@ -19,6 +19,19 @@ export default {
       items.sort((a,b)=>b.ts-a.ts);
       return json({items});
     }
+    if (aksi === 'kirim-publik' && req.method === 'POST') {
+      let body;
+      try { body = await req.json(); } catch { return json({error:'json tidak valid'},400); }
+      const akun = String(body.akun||'').slice(0,50);
+      const episode = String(body.episode||'').slice(0,100);
+      const link = String(body.link||'').slice(0,500);
+      const catatan = String(body.catatan||'').slice(0,1000);
+      if (!akun || !link.startsWith('http')) return json({error:'akun dan link wajib'},400);
+      const ts = Date.now();
+      const id = ts + '-' + crypto.randomUUID().slice(0,8);
+      await env.INBOX.put(id, JSON.stringify({id, ts, akun, episode, link, catatan, publik:true}));
+      return json({ok:true, id});
+    }
     if (!secret || secret !== env.INBOX_SECRET) {
       return new Response('tidak ditemukan', { status: 404 });
     }
