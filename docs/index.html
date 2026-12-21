@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kotak Penampung Hasil Render</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem}
+input{width:100%;padding:.6rem;margin:.4rem 0}button{padding:.6rem 1.2rem}
+.item{border:1px solid #ddd;border-radius:8px;padding:.8rem;margin:.6rem 0}</style></head>
+<body><h1>Kotak Penampung Hasil Render</h1>
+<p>Masukkan secret kotak penampung, lalu lihat kiriman akun generator.</p>
+<input id="s" type="password" placeholder="secret">
+<button onclick="muat()">Muat kiriman</button>
+<div id="out"></div>
+<script>
+async function muat(){
+  const s=document.getElementById('s').value.trim();
+  const r=await fetch('https://inbox.didinska21.my.id/daftar/'+encodeURIComponent(s));
+  const d=await r.json();
+  document.getElementById('out').innerHTML=(d.items||[]).slice().reverse().map(i=>
+    `<div class="item"><b>${i.akun}</b> — ${i.episode||''}<br>
+     <a href="${i.link}">${i.link}</a><br><small>${new Date(i.ts).toLocaleString('id-ID')} · ${i.catatan||''}</small></div>`
+  ).join('')||'<p>Belum ada kiriman.</p>';
+}
+</script></body></html>

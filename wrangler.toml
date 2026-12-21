@@ -1,0 +1,9 @@
+name = "kotak-penampung"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+[[kv_namespaces]]
+binding = "INBOX"
+id = "cd976d85f5cb4394b6048ff9298d9cf9"
+# INBOX_SECRET dipasang sebagai Secret di dashboard Cloudflare, tidak di repo.
+# Custom domain: inbox.didinska21.my.id
