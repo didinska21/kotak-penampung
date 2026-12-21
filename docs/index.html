@@ -93,6 +93,10 @@ code{font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--clay
     <div class="stat"><b id="st-terakhir">–</b><span>Kiriman terakhir</span></div>
   </div>
 
+  <h2>Episode ter-QC</h2>
+  <p class="sub" style="margin-bottom:4px">Episode yang sudah diperiksa Potato dan dinyatakan lolos. Bagian ini publik, tanpa kunci.</p>
+  <div id="galeri"><div class="card empty">Memuat episode ter-QC…</div></div>
+
   <h2>Kiriman masuk</h2>
   <div id="out"><div class="card empty">Masukkan kunci di atas untuk melihat kiriman dari Dash, Marley, Choco, dan akun generator lainnya.</div></div>
 
@@ -144,6 +148,26 @@ async function muat(manual){
   }
 }
 $('secret').addEventListener('keydown',e=>{if(e.key==='Enter')muat(true)});
+async function galeri(){
+  try{
+    const r=await fetch('https://inbox.didinska21.my.id/galeri');
+    const d=await r.json();
+    const items=d.items||[];
+    $('galeri').innerHTML=items.length?items.map(i=>`
+      <div class="item">
+        <img src="momo-poster.webp" alt="Momo" style="width:44px;height:44px;border-radius:12px;object-fit:cover;flex:none">
+        <div class="body">
+          <div class="top"><span class="akun">${esc(i.episode||'Episode')}</span><span class="waktu">QC lolos · ${waktuRel(i.ts)}</span></div>
+          <div class="cat">Render oleh ${esc(i.akun)}${i.qc_catatan?' · '+esc(i.qc_catatan):''}</div>
+          <a href="${esc(i.link)}" target="_blank" rel="noopener">Tonton episode</a>
+        </div>
+      </div>`).join('')
+      :'<div class="card empty">Belum ada episode yang lolos QC. Episode pertama yang lolos akan tampil di sini.</div>';
+  }catch(e){
+    $('galeri').innerHTML='<div class="card empty">Galeri belum bisa dimuat.</div>';
+  }
+}
+galeri(); setInterval(galeri,60000);
 </script>
 </body>
 </html>

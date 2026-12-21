@@ -7,6 +7,18 @@ export default {
     const parts = url.pathname.split('/').filter(Boolean);
     const [aksi, secret] = parts;
     if (req.method === 'OPTIONS') return json({ok:true});
+    if (aksi === 'galeri' && req.method === 'GET') {
+      const list = await env.INBOX.list({limit:100});
+      const items = [];
+      for (const k of list.keys) {
+        const v = await env.INBOX.get(k.name);
+        if (!v) continue;
+        const it = JSON.parse(v);
+        if (it.qc === 'lolos') items.push({id:it.id, ts:it.ts, akun:it.akun, episode:it.episode, link:it.link, catatan:it.catatan, qc_catatan:it.qc_catatan||''});
+      }
+      items.sort((a,b)=>b.ts-a.ts);
+      return json({items});
+    }
     if (!secret || secret !== env.INBOX_SECRET) {
       return new Response('tidak ditemukan', { status: 404 });
     }
@@ -36,6 +48,21 @@ export default {
       }
       items.sort((a,b)=>a.ts-b.ts);
       return json({items});
+    }
+    if (aksi === 'qc' && req.method === 'POST') {
+      let body;
+      try { body = await req.json(); } catch { return json({error:'json tidak valid'},400); }
+      const id = String(body.id||'');
+      const qc = String(body.qc||'');
+      if (!id || !['lolos','gagal'].includes(qc)) return json({error:'id dan qc lolos/gagal wajib'},400);
+      const v = await env.INBOX.get(id);
+      if (!v) return json({error:'kiriman tidak ditemukan'},404);
+      const it = JSON.parse(v);
+      it.qc = qc;
+      it.qc_catatan = String(body.qc_catatan||'').slice(0,1000);
+      it.qc_ts = Date.now();
+      await env.INBOX.put(id, JSON.stringify(it));
+      return json({ok:true, id, qc});
     }
     return new Response('tidak ditemukan', { status: 404 });
   }
