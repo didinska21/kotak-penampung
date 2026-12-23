@@ -8,6 +8,12 @@ export default {
     const [aksi, secret] = parts;
     if (req.method === 'OPTIONS') return json({ok:true});
     if (aksi === 'galeri' && req.method === 'GET') {
+      // Cache 120 detik: halaman guide auto-refresh 30 detik, tanpa cache
+      // tiap refresh membakar 1 operasi KV list (kuota gratis 1.000/hari).
+      const cache = caches.default;
+      const cacheKey = new Request(url.origin + '/galeri', req);
+      const hit = await cache.match(cacheKey);
+      if (hit) return hit;
       const list = await env.INBOX.list({limit:100});
       const items = [];
       for (const k of list.keys) {
@@ -17,7 +23,10 @@ export default {
         if (it.qc === 'lolos') items.push({id:it.id, ts:it.ts, akun:it.akun, episode:it.episode, link:it.link, catatan:it.catatan, qc_catatan:it.qc_catatan||''});
       }
       items.sort((a,b)=>b.ts-a.ts);
-      return json({items});
+      const res = json({items});
+      res.headers.set('Cache-Control','public, max-age=120');
+      await cache.put(cacheKey, res.clone());
+      return res;
     }
     if (aksi === 'kirim-publik' && req.method === 'POST') {
       let body;
